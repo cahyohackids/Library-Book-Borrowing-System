@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile containing role and basic info.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "anggota"] }
+      },
+      "required": ["name", "email", "role"]
+    },
+    "Anggota": {
+      "title": "Anggota",
+      "description": "Library member profile mapped to user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "nim": { "type": "string" },
+        "nama_lengkap": { "type": "string" },
+        "email": { "type": "string" },
+        "telepon": { "type": "string" },
+        "alamat": { "type": "string" },
+        "status": { "type": "string", "enum": ["aktif", "nonaktif"] },
+        "tanggal_daftar": { "type": "string", "format": "date" }
+      },
+      "required": ["userId", "nim", "nama_lengkap", "email", "status", "tanggal_daftar"]
+    },
+    "Kategori": {
+      "title": "Kategori",
+      "description": "Book category",
+      "type": "object",
+      "properties": {
+        "nama_kategori": { "type": "string" },
+        "deskripsi": { "type": "string" }
+      },
+      "required": ["nama_kategori"]
+    },
+    "Buku": {
+      "title": "Buku",
+      "description": "Book record",
+      "type": "object",
+      "properties": {
+        "kategori_id": { "type": "string" },
+        "judul": { "type": "string" },
+        "pengarang": { "type": "string" },
+        "penerbit": { "type": "string" },
+        "tahun_terbit": { "type": "number" },
+        "isbn": { "type": "string" },
+        "stok_total": { "type": "number" },
+        "stok_tersedia": { "type": "number" },
+        "deskripsi": { "type": "string" },
+        "cover_image": { "type": "string" }
+      },
+      "required": ["kategori_id", "judul", "pengarang", "stok_total", "stok_tersedia"]
+    },
+    "Peminjaman": {
+      "title": "Peminjaman",
+      "description": "Borrowing transaction",
+      "type": "object",
+      "properties": {
+        "anggota_id": { "type": "string" },
+        "buku_id": { "type": "string" },
+        "admin_id": { "type": "string" },
+        "tanggal_pinjam": { "type": "string" },
+        "tanggal_jatuh_tempo": { "type": "string" },
+        "tanggal_kembali": { "type": "string" },
+        "status": { "type": "string", "enum": ["aktif", "dikembalikan", "terlambat"] },
+        "catatan": { "type": "string" },
+        "denda": { "$ref": "#/entities/Denda" }
+      },
+      "required": ["anggota_id", "buku_id", "admin_id", "tanggal_pinjam", "tanggal_jatuh_tempo", "status"]
+    },
+    "Denda": {
+      "title": "Denda",
+      "description": "Fine for late return",
+      "type": "object",
+      "properties": {
+        "jumlah_hari": { "type": "number" },
+        "nominal_per_hari": { "type": "number" },
+        "total_denda": { "type": "number" },
+        "status_bayar": { "type": "string", "enum": ["belum", "lunas"] },
+        "tanggal_bayar": { "type": "string" }
+      },
+      "required": ["jumlah_hari", "nominal_per_hari", "total_denda", "status_bayar"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Global user accounts with roles."
+    },
+    "anggota/{anggotaId}": {
+      "schema": "Anggota",
+      "description": "Library members"
+    },
+    "kategori/{kategoriId}": {
+      "schema": "Kategori",
+      "description": "Book categories"
+    },
+    "buku/{bukuId}": {
+      "schema": "Buku",
+      "description": "Books in library"
+    },
+    "peminjaman/{peminjamanId}": {
+      "schema": "Peminjaman",
+      "description": "Borrowing transactions"
+    }
+  }
+}
