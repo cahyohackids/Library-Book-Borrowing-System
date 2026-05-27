@@ -37,7 +37,7 @@ export default function AnggotaLayout() {
             <div className="flex">
               <div className="flex-shrink-0 flex items-center gap-2">
                 <Book className="w-6 h-6 text-primary" />
-                <span className="font-bold text-lg text-primary hidden sm:block">Library System</span>
+                <span className="font-bold text-lg text-primary hidden sm:block">Pustakara</span>
               </div>
               <div className="hidden sm:ml-8 sm:flex sm:space-x-8">
                 <NavLink

@@ -39,7 +39,7 @@ export default function Login() {
           <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
             <BookOpen className="w-8 h-8 text-primary" />
           </div>
-          <h1 className="text-2xl font-bold text-primary mb-2">Library Book<br/>Borrowing System</h1>
+          <h1 className="text-2xl font-bold text-primary mb-2">Pustakara</h1>
           <p className="text-neutral text-sm">Masuk ke Sistem</p>
         </div>
 
@@ -91,10 +91,7 @@ export default function Login() {
           </button>
         </form>
         
-        <div className="mt-6 text-center text-xs text-neutral">
-          <p>Admin: admin@library.ac.id | admin123</p>
-          <p>Anggota: anggota1@student.ac.id | anggota123</p>
-        </div>
+
       </div>
     </div>
   );

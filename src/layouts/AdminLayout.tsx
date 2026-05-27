@@ -49,8 +49,7 @@ export default function AdminLayout() {
               <Book className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h1 className="font-bold text-sm leading-tight">Library Book</h1>
-              <p className="text-xs text-white/80">Borrowing System</p>
+              <h1 className="font-bold text-lg leading-tight">Pustakara</h1>
             </div>
           </div>
           <button className="lg:hidden text-white/80" onClick={() => setIsMobileMenuOpen(false)}>
